@@ -6,11 +6,11 @@
 
 | 문서 | 내용 |
 | --- | --- |
-| [내장함수와 메서드](내장함수와%20메서드.md) | divmod, enumerate, map, filter, zip, sum, join, int, min/max, input, sorted, eval, ord/chr |
-| [정렬 메서드 람다 활용법](정렬%20메서드(sort,%20sorted)%20람다%20활용법.md) | sort/sorted의 key, 람다 |
-| [BFS](BFS.md) | 너비 우선 탐색 |
-| [DFS](DFS.md) | 깊이 우선 탐색 |
-| [구현](구현.md) | 구현 문제 유형 |
+| [내장함수와 메서드](문법/내장함수와%20메서드.md) | divmod, enumerate, map, filter, zip, sum, join, int, min/max, input, sorted, eval, ord/chr |
+| [정렬 메서드 람다 활용법](문법/정렬%20메서드(sort,%20sorted)%20람다%20활용법.md) | sort/sorted의 key, 람다 |
+| [BFS](알고리즘/BFS.md) | 너비 우선 탐색 |
+| [DFS](알고리즘/DFS.md) | 깊이 우선 탐색 |
+| [구현](알고리즘/구현.md) | 구현 문제 유형 |
 
 ---
 
@@ -42,7 +42,7 @@ Python/
 | --- | --- | --- | --- |
 | 1 | `Python/README.md` 만들기 (문서 목록 + 정리 계획) | ✅ | 2026-10-15 |
 | 2 | 오류 2개 수정: divmod 확인 공식 예시, `sum(리스트, [])` 설명 | ✅ | 2026-10-20 |
-| 3 | `문법/`, `알고리즘/` 폴더 만들고 기존 파일 이동 | ⬜ | |
+| 3 | `문법/`, `알고리즘/` 폴더 만들고 기존 파일 이동 | ✅ | 2026-11-28 |
 | 4 | `input() / sys.stdin` → `입출력.md`로 분리 | ⬜ | |
 | 5 | `sorted() / list.sort()` + 정렬 람다 문서 → `정렬.md`로 합치기 | ⬜ | |
 | 6 | `str.join` → `str 메서드.md`로 분리 | ⬜ | |
@@ -65,3 +65,4 @@ Python/
 
 - **2026-10-15** 1단계: README 만들고 정리 계획 작성
 - **2026-10-20** 2단계: divmod 확인 공식 예시를 세 경우 모두 맞게 수정, `sum(리스트, [])`가 TypeError가 아니라 느린 것이라고 정정
+- **2026-11-28** 3단계: `문법/`, `알고리즘/` 폴더 만들고 기존 문서 5개 이동, README 링크 경로 수정
