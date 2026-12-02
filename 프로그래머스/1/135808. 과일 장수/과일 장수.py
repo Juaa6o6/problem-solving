@@ -3,7 +3,7 @@ def solution(k, m, score):
     score.sort(reverse=True)
     i = 0
     while i < len(score) - m + 1:
-        ans += min(score[i:i+m]) * m
+        ans += score[i:i+m][-1] * m
         i += m
         
     return ans
