@@ -1,3 +1,3 @@
-def solution(mystr, is_suffix):
-    
-    return int(mystr.endswith(is_suffix))
+def solution(mystr, s):
+    if mystr[-len(s):] == s: return 1
+    return 0
