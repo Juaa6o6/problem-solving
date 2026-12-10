@@ -1,24 +1,21 @@
 def solution(s):
-    lst = []
-    i, j = 0, 0
-    cx, nx = 0, 0
-
-    while j < len(s):
-        x = s[i]
-        c = s[j]
+    cnt = 0
+    same = diff = 0
+    
+    for c in s:
+        if same == 0:
+            x = c
+            
         if x == c:
-            cx += 1
+            same += 1
         else:
-            nx += 1
+            diff += 1
+            
+        if same == diff:
+            cnt += 1
+            same = diff = 0
+            
+    if same:
+        cnt += 1
 
-        if cx == nx:
-            lst.append(s[i:j + 1])
-            i = j + 1
-            cx, nx = 0, 0
-
-        j += 1
-
-    if i != j:
-        lst.append(s[i:])
-
-    return len(lst)
+    return cnt
