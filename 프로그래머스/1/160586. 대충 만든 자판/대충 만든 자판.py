@@ -3,18 +3,19 @@ def solution(keymap, targets):
     for target in targets:
         cnt = 0
         for t in target:
-            Min = 10000
+            best = 10000
             fail = True
             for key in keymap:
-                if t in key:
-                    Min = min(key.index(t) + 1, Min)
+                be = key.find(t)
+                if be != -1:
+                    best = min(be + 1, best)
                     fail = False
 
             if fail:
                 break
 
-            cnt += Min
-        if not fail: ans.append(cnt)
-        else: ans.append(-1)
+            cnt += best
+
+        ans.append(-1 if fail else cnt)
 
     return ans
