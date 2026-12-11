@@ -1,21 +1,19 @@
 def solution(keymap, targets):
+    press = {}
+    for key in keymap:
+        for i, k in enumerate(key):
+            if k not in press or i + 1 < press[k]:
+                press[k] = i + 1
+
     ans = []
     for target in targets:
-        cnt = 0
+        total = 0
         for t in target:
-            best = 10000
-            fail = True
-            for key in keymap:
-                be = key.find(t)
-                if be != -1:
-                    best = min(be + 1, best)
-                    fail = False
-
-            if fail:
+            if t not in press:
+                total = -1
                 break
+            total += press[t]
 
-            cnt += best
-
-        ans.append(-1 if fail else cnt)
+        ans.append(total)
 
     return ans
