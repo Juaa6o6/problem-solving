@@ -1,7 +1,12 @@
 def solution(part, comp):
-    part.sort()
-    comp.sort()
-    comp.append('0')
-    for i in range(len(part)):
-        if part[i] != comp[i]:
-            return part[i]
+    count = {}
+    
+    for name in part:
+        count[name] = count.get(name, 0) + 1
+    for name in comp:
+        count[name] -= 1
+    
+    for name, c in count.items():
+        if c > 0:
+            return name
+        
