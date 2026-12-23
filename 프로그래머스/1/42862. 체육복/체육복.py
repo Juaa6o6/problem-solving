@@ -1,16 +1,15 @@
 def solution(n, lost, reserve):
-    stu = {}
-    for i in range(1, n + 1):
-        stu[i] = stu.get(i, 0) + 1
-    for l in lost:
-        if not l in reserve:
-            stu[l] -= 1
-    reserve.sort()
-    for r in reserve:
-        if not r in lost:
-            if r - 1 > 0 and stu[r - 1] == 0:
-                stu[r - 1] += 1
-            elif r + 1 <= n and stu[r + 1] == 0:
-                stu[r + 1] += 1
-
-    return sum(stu.values())
+    l_set = set(lost) - set(reserve)
+    r_set = set(reserve) - set(lost)
+    
+    stu = [1] * (n + 2)
+    for l in l_set:
+        stu[l] -= 1
+    
+    for r in sorted(r_set):
+        if stu[r - 1] == 0:
+            stu[r - 1] += 1
+        elif stu[r + 1] == 0:
+            stu[r + 1] += 1
+    
+    return sum(stu[1:n+1])
