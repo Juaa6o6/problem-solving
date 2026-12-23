@@ -8,9 +8,7 @@ def solution(n, lost, reserve):
     reserve.sort()
     for r in reserve:
         if not r in lost:
-            if stu[r] == 0:
-                stu[r] += 1
-            elif r - 1 > 0 and stu[r - 1] == 0:
+            if r - 1 > 0 and stu[r - 1] == 0:
                 stu[r - 1] += 1
             elif r + 1 <= n and stu[r + 1] == 0:
                 stu[r + 1] += 1
