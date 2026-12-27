@@ -1,12 +1,10 @@
-from collections import Counter
-
 def solution(X, Y):
-    nd = Counter(X) & Counter(Y)
+    ans = ""
+    for n in "9876543210":
+        ans += n * min(X.count(n), Y.count(n))
     
-    nl = sorted(nd.elements(), reverse=True)
-    
-    if not nl:
+    if not ans:
         return "-1"
-    if nl[0] == "0": 
+    if ans[0] == "0":
         return "0"
-    return ''.join(nl)
+    return ans
