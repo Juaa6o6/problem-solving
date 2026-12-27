@@ -1,7 +1,7 @@
 def solution(X, Y):
     ans = ""
-    for n in "9876543210":
-        ans += n * min(X.count(n), Y.count(n))
+    for n in range(9, -1, -1):
+        ans += str(n) * min(X.count(str(n)), Y.count(str(n)))
     
     if not ans:
         return "-1"
