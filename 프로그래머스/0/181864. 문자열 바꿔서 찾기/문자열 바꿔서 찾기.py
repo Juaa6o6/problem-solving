@@ -1,8 +1,2 @@
 def solution(myString, pat):
-    ans = ''
-    for ms in myString:
-        if ms == 'A':
-            ans += 'B'
-        else:
-            ans += 'A'
-    return 1 if pat in ans else 0
+    return int(''.join(['B' if p == 'A' else 'A' for p in pat]) in myString)
