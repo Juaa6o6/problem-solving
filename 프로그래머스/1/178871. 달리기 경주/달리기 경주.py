@@ -3,12 +3,10 @@ def solution(players, callings):
     
     for c in callings:
         idx = rank[c]
-        pre = players[idx - 1]
+
+        rank[c] -= 1
+        rank[players[idx - 1]] += 1
         
-        players[idx - 1] = c
-        players[idx] = pre
-        
-        rank[c] = idx - 1
-        rank[pre] = idx
-        
+        players[idx - 1], players[idx] = players[idx], players[idx - 1]
+
     return players
