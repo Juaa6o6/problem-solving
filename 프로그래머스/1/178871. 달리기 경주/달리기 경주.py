@@ -1,5 +1,5 @@
 def solution(players, callings):
-    rank = {v: i for i, v in enumerate(players)}
+    rank = {k: i for i, k in enumerate(players)}
     
     for c in callings:
         idx = rank[c]
