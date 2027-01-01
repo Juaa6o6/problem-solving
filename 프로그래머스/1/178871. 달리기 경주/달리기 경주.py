@@ -8,7 +8,7 @@ def solution(players, callings):
         players[idx - 1] = c
         players[idx] = pre
         
-        rank[c] = rank.get(c) - 1
-        rank[pre] = rank.get(pre) + 1
+        rank[c] = idx - 1
+        rank[pre] = idx
         
     return players
